@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>أجرٌ يبقى، وخيرٌ لا يفنى</title>
+
+    <meta name="description" content="منصة إسلامية تجمع القرآن الكريم والأذكار والأدعية والعبادات في مكان واحد.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --green: #0b392b;
+            --green-light: #145640;
+            --gold: #d8b568;
+            --gold-light: #f2d99b;
+            --black: #080d0b;
+            --card: #101a15;
+            --text: #f8f4e9;
+            --muted: #a6b2a9;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--black);
+            color: var(--text);
+            font-family: 'Cairo', sans-serif;
+            overflow-x: hidden;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button {
+            font-family: inherit;
+            cursor: pointer;
+        }
+
+        /* شريط التنقل */
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(8, 13, 11, 0.94);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(216,181,104,0.18);
+        }
+
+        nav {
+            max-width: 1250px;
+            margin: auto;
+            padding: 18px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo {
+            color: var(--gold);
+            font-size: 21px;
+            font-weight: 800;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        .login-btn {
+            background: transparent;
+            color: var(--gold);
+            border: 1px solid var(--gold);
+            padding: 9px 20px;
+            border-radius: 25px;
+        }
+
+        /* الواجهة الرئيسية */
+
+        .hero {
+            min-height: 540px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 80px 20px;
+            background:
+                radial-gradient(ellipse at center, rgba(20,86,64,0.4), transparent 65%),
+                linear-gradient(180deg, #0c1912, #080d0b);
+            position: relative;
+        }
+
+        .hero::before {
+            content: "۞";
+            position: absolute;
+            font-size: 320px;
+            color: rgba(216,181,104,0.035);
+            pointer-events: none;
+        }
+
+        .hero-label {
+            color: var(--gold);
+            border: 1px solid rgba(216,181,104,0.35);
+            padding: 8px 22px;
+            border-radius: 30px;
+            margin-bottom: 25px;
+            font-size: 13px;
+        }
+
+        .hero h1 {
+            font-family: 'Amiri', serif;
+            font-size: clamp(40px, 7vw, 75px);
+            color: var(--gold-light);
+            line-height: 1.5;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            color: var(--muted);
+            max-width: 600px;
+            line-height: 2;
+            font-size: 16px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 35px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .primary-btn {
+            background: linear-gradient(135deg, var(--gold), #a98239);
+            color: #111;
+            padding: 13px 30px;
+            border-radius: 30px;
+            font-weight: 800;
+            border: none;
+        }
+
+        .secondary-btn {
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            padding: 13px 30px;
+            border-radius: 30px;
+        }
+
+        /* الأقسام */
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 70px 25px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-title h2 {
+            color: var(--gold-light);
+            font-family: 'Amiri', serif;
+            font-size: 37px;
+        }
+
+        .section-title p {
+            color: var(--muted);
+            margin-top: 8px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .card {
+            background: linear-gradient(145deg, #14251b, #0d1510);
+            border: 1px solid rgba(216,181,104,0.16);
+            border-radius: 18px;
+            padding: 30px 20px;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-7px);
+            border-color: var(--gold);
+        }
+
+        .card-icon {
+            font-size: 38px;
+            margin-bottom: 15px;
+        }
+
+        .card h3 {
+            color: var(--gold-light);
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.9;
+        }
+
+        .card a {
+            display: inline-block;
+            color: var(--gold);
+            margin-top: 18px;
+            font-size: 13px;
+        }
+
+        /* السبحة */
+
+        .tasbih-section {
+            background: linear-gradient(135deg, #10271b, #0a120d);
+            border-top: 1px solid rgba(216,181,104,0.15);
+            border-bottom: 1px solid rgba(216,181,104,0.15);
+            padding: 75px 20px;
+            text-align: center;
+        }
+
+        .tasbih-section h2 {
+            color: var(--gold-light);
+            font-family: 'Amiri', serif;
+            font-size: 38px;
+            margin-bottom: 10px;
+        }
+
+        .tasbih-section p {
+            color: var(--muted);
+        }
+
+        .counter {
+            font-size: 65px;
+            color: var(--gold);
+            font-weight: 800;
+            margin: 25px 0;
+        }
+
+        .tasbih-btn {
+            width: 155px;
+            height: 155px;
+            border-radius: 50%;
+            border: 5px solid var(--gold);
+            background: radial-gradient(circle, #1c6848, #0b392b);
+            color: white;
+            font-size: 25px;
+            font-weight: 800;
+            box-shadow: 0 0 35px rgba(216,181,104,0.13);
+            transition: 0.15s;
+        }
+
+        .tasbih-btn:active {
+            transform: scale(0.94);
+        }
+
+        .reset-btn {
+            display: block;
+            margin: 20px auto 0;
+            background: transparent;
+            color: var(--muted);
+            border: 1px solid #526256;
+            padding: 8px 25px;
+            border-radius: 20px;
+        }
+
+        /* مواقيت الصلاة */
+
+        .prayer-box {
+            background: var(--card);
+            border: 1px solid rgba(216,181,104,0.2);
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+        }
+
+        .prayer-times {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .prayer {
+            background: #17271c;
+            padding: 20px 10px;
+            border-radius: 13px;
+        }
+
+        .prayer h3 {
+            color: var(--gold);
+            margin-bottom: 8px;
+        }
+
+        .prayer span {
+            color: white;
+        }
+
+        .notice {
+            color: var(--gold-light);
+            font-size: 12px;
+            margin-top: 20px;
+        }
+
+        /* التذييل */
+
+        footer {
+            background: #050907;
+            border-top: 1px solid rgba(216,181,104,0.2);
+            text-align: center;
+            padding: 35px 20px;
+        }
+
+        footer h3 {
+            color: var(--gold);
+            margin-bottom: 10px;
+        }
+
+        footer p {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 2;
+        }
+
+        /* الجوال */
+
+        @media (max-width: 850px) {
+            .cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .nav-links {
+                display: none;
+            }
+        }
+
+        @media (max-width: 550px) {
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .prayer-times {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hero {
+                min-height: 480px;
+            }
+
+            .logo {
+                font-size: 16px;
+            }
+
+            .container {
+                padding: 50px 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- القائمة العلوية -->
+
+    <header>
+        <nav>
+            <div class="logo">۞ أجرٌ يبقى</div>
+
+            <div class="nav-links">
+                <a href="#home">الرئيسية</a>
+                <a href="#sections">الأقسام</a>
+                <a href="#tasbih">السبحة</a>
+                <a href="#prayers">الصلاة</a>
+            </div>
+
+            <button class="login-btn" onclick="alert('ميزة الحسابات ستتم إضافتها لاحقاً')">
+                تسجيل الدخول
+            </button>
+        </nav>
+    </header>
+
+    <!-- الواجهة الرئيسية -->
+
+    <section class="hero" id="home">
+
+        <div class="hero-label">منصة إسلامية متكاملة</div>
+
+        <h1>
+            أجرٌ يبقى،<br>
+            وخيرٌ لا يفنى
+        </h1>
+
+        <p>
+            مساحة تجمع قلبك بالقرآن، وترافق يومك بالأذكار،
+            وتعينك على الطاعات والعبادات بإذن الله.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="#sections" class="primary-btn">ابدأ رحلتك</a>
+            <a href="#tasbih" class="secondary-btn">ابدأ التسبيح</a>
+        </div>
+
+    </section>
+
+    <!-- الأقسام الرئيسية -->
+
+    <section class="container" id="sections">
+
+        <div class="section-title">
+            <h2>أبواب الخير</h2>
+            <p>اختر باباً من أبواب الطاعة وابدأ رحلتك</p>
+        </div>
+
+        <div class="cards">
+
+            <div class="card">
+                <div class="card-icon">📖</div>
+                <h3>القرآن الكريم</h3>
+                <p>تصفح المصحف الشريف وتابع قراءتك وختمتك.</p>
+                <a href="#quran">استكشف القسم ←</a>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">🤲</div>
+                <h3>الأذكار والأدعية</h3>
+                <p>أذكار الصباح والمساء والنوم وأدعية متنوعة.</p>
+                <a href="#adhkar">استكشف القسم ←</a>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">📿</div>
+                <h3>السبحة الإلكترونية</h3>
+                <p>سبّح واستغفر وتابع عدد تسبيحاتك.</p>
+                <a href="#tasbih">استكشف القسم ←</a>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">🕌</div>
+                <h3>مواقيت الصلاة</h3>
+                <p>تابع مواقيت الصلوات اليومية.</p>
+                <a href="#prayers">استكشف القسم ←</a>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">🌙</div>
+                <h3>رمضان</h3>
+                <p>تابع عباداتك وختمتك وأعمالك في رمضان.</p>
+                <a href="#sections">قريباً ←</a>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">⭐</div>
+                <h3>أسماء الله الحسنى</h3>
+                <p>تعرف على أسماء الله الحسنى ومعانيها.</p>
+                <a href="#sections">قريباً ←</a>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">📚</div>
+                <h3>السيرة النبوية</h3>
+                <p>تعرف على سيرة نبينا محمد ﷺ.</p>
+                <a href="#sections">قريباً ←</a>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">💚</div>
+                <h3>الأربعون النووية</h3>
+                <p>تعلم أحاديث نبوية عظيمة ومعانيها.</p>
+                <a href="#sections">قريباً ←</a>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- قسم السبحة -->
+
+    <section class="tasbih-section" id="tasbih">
+
+        <h2>سبحتك الإلكترونية</h2>
+        <p>اجعل لسانك رطباً بذكر الله</p>
+
+        <div class="counter" id="counter">0</div>
+
+        <button class="tasbih-btn" onclick="increment()">
+            سبّح
+        </button>
+
+        <button class="reset-btn" onclick="resetCounter()">
+            إعادة التصفير
+        </button>
+
+    </section>
+
+    <!-- مواقيت الصلاة -->
+
+    <section class="container" id="prayers">
+
+        <div class="section-title">
+            <h2>مواقيت الصلاة</h2>
+            <p>الصلاة صلة بين العبد وربه</p>
+        </div>
+
+        <div class="prayer-box">
+
+            <h3 style="color: var(--gold)">مواقيت تجريبية</h3>
+
+            <div class="prayer-times">
+
+                <div class="prayer">
+                    <h3>الفجر</h3>
+                    <span>غير متاح</span>
+                </div>
+
+                <div class="prayer">
+                    <h3>الظهر</h3>
+                    <span>غير متاح</span>
+                </div>
+
+                <div class="prayer">
+                    <h3>العصر</h3>
+                    <span>غير متاح</span>
+                </div>
+
+                <div class="prayer">
+                    <h3>المغرب</h3>
+                    <span>غير متاح</span>
+                </div>
+
+                <div class="prayer">
+                    <h3>العشاء</h3>
+                    <span>غير متاح</span>
+                </div>
+
+            </div>
+
+            <p class="notice">
+                سيتم ربط المواقيت بمصدر حساب موثوق في مرحلة التطوير القادمة.
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- القرآن والأذكار قيد التطوير -->
+
+    <section class="container" id="quran">
+        <div class="section-title">
+            <h2>نور القرآن الكريم</h2>
+            <p>سيتم تجهيز المصحف كاملاً بالرسم العثماني مع التفسير والتلاوات.</p>
+        </div>
+    </section>
+
+    <section class="container" id="adhkar">
+        <div class="section-title">
+            <h2>حصن المسلم</h2>
+            <p>سيتم تجهيز الأذكار والأدعية مع مصادرها وتوثيقها.</p>
+        </div>
+    </section>
+
+    <!-- التذييل -->
+
+    <footer>
+        <h3>أجرٌ يبقى، وخيرٌ لا يفنى</h3>
+        <p>
+            نسأل الله أن يجعل هذا العمل خالصاً لوجهه الكريم،
+            وأن ينفع به المسلمين.
+        </p>
+        <p>© 2026 جميع الحقوق محفوظة</p>
+    </footer>
+
+    <script>
+
+        let count = 0;
+
+        function increment() {
+            count++;
+            document.getElementById("counter").textContent = count;
+        }
+
+        function resetCounter() {
+            count = 0;
+            document.getElementById("counter").textContent = count;
+        }
+
+    </script>
+
+</body>
+</html>
